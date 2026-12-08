@@ -88,12 +88,24 @@
             {% endif %}
             
             <small class="text-muted mb-3">Stock: {{ p.stock }} unidades</small>
-            
+
+            <a href="{{ url_for('catalogo.detalle_producto', id=p.id_producto) }}"
+            class="btn btn-outline-info w-100 mb-2">
+                Ver detalles
+            </a>
+
             {% if current_user.is_authenticated and current_user.rol == 'CLIENTE' %}
-                <a href="{{ url_for('carrito.agregar', id_producto=p.id_producto) }}" class="btn btn-primary w-100">Agregar al Carrito</a>
+                <a href="{{ url_for('carrito.agregar', id_producto=p.id_producto) }}"
+                class="btn btn-primary w-100">
+                Agregar al Carrito
+                </a>
             {% else %}
-                <a href="{{ url_for('auth.login') }}" class="btn btn-outline-secondary w-100">Ingresa para comprar</a>
-            {% endif %}
+                <a href="{{ url_for('auth.login') }}"
+                class="btn btn-outline-secondary w-100">
+                Ingresa para comprar
+                </a>
+            {% endif %}            
+          
         </div>
     </div>
     {% else %}

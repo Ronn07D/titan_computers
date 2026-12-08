@@ -9,7 +9,9 @@ from app.models.oferta import Oferta
 from app.models.oferta import Oferta, Promocion 
 from datetime import date
 
-
+#from flask import render_template
+#from app.models.catalogo import Producto
+from . import bp_catalogo
 
 # --- RUTAS DE CATEGORÍAS ---
 
@@ -344,3 +346,10 @@ def ofertas_vigentes():
                            busqueda="",
                            descuentos=descuentos,
                            promociones=[]) # No mostramos banners aquí
+
+#muestra detalles de productos
+@bp_catalogo.route('/producto/<int:id>')
+def detalle_producto(id):
+    producto = Producto.query.get_or_404(id)
+
+    return render_template('catalogo/detalle_producto.html', producto=producto)

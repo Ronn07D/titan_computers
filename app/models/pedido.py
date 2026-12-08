@@ -24,7 +24,7 @@ class Pedido(db.Model):
     __tablename__ = 'pedido'
     id_pedido = db.Column(db.Integer, primary_key=True)
     id_cliente = db.Column(db.Integer, db.ForeignKey('cliente.id_cliente'), nullable=False)
-    fecha = db.Column(db.DateTime, default=datetime.utcnow)
+    fecha = db.Column(db.DateTime, default=datetime.now)
     total = db.Column(db.Numeric(10, 2), nullable=False)
     estado = db.Column(db.Enum('PENDIENTE', 'ENVIADO', 'ENTREGADO', 'CANCELADO'), default='PENDIENTE')
     observaciones = db.Column(db.String(255))
