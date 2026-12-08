@@ -8,18 +8,17 @@ with app.app_context():
     
     # Aquí defines las credenciales del Admin
     exito, mensaje = registrar_usuario(
-        nombre_usuario="admin", 
-        contrasena="admin123", 
+        nombre_usuario="-------------", 
+        contrasena="----------------", 
         nombres="Eduardo", 
         apellidos="Claure", 
         correo="admin@titan.com", 
-        telefono="7777777"
+        telefono="7777777",
         rol='ADMIN'
     )
     
     if exito:
         print("¡Éxito! El usuario administrador ha sido creado.")
-        print("Usuario: admin")
-        print("Contraseña: admin123")
+        
     else:
         print("Aviso:", mensaje)
